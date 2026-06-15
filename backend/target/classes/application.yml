@@ -2,6 +2,7 @@ spring:
   data:
     mongodb:
       uri: ${MONGODB_URI:mongodb+srv://aryaman2212_db_user:57aNR4QRyp2mQRxT@mediconnect.x9lwwc1.mongodb.net/mediconnect?appName=MediConnect}
+      auto-index-creation: true
   mvc:
     pathmatch:
       use-suffix-pattern: false
@@ -17,6 +18,14 @@ app:
     secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvck1lZGlDb25uZWN0QXBwbGljYXRpb24yMDI0}
     expiration: ${JWT_EXPIRATION:86400000}
   allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
 
 logging:
   level:

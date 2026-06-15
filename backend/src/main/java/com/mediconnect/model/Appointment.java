@@ -12,7 +12,13 @@ import java.time.LocalDateTime;
 @Document(collection = "appointments")
 @CompoundIndexes({
     @CompoundIndex(name = "patient_date_idx", def = "{'patientId': 1, 'appointmentDate': -1}"),
-    @CompoundIndex(name = "doctor_date_idx", def = "{'doctorId': 1, 'appointmentDate': -1}")
+    @CompoundIndex(name = "doctor_date_idx", def = "{'doctorId': 1, 'appointmentDate': -1}"),
+    @CompoundIndex(
+            name = "unique_active_doctor_slot_idx",
+            def = "{'doctorId': 1, 'appointmentDate': 1, 'appointmentTime': 1}",
+            unique = true,
+            partialFilter = "{'status': {'$in': ['PENDING', 'CONFIRMED', 'COMPLETED']}}"
+    )
 })
 public class Appointment {
 

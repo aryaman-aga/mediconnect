@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { MedicalCrossIcon } from './Icons'
+import Notifications from './Notifications'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -51,6 +52,7 @@ export default function Navbar() {
               <NavLink to={dashboardPath} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'} onClick={() => setMenuOpen(false)}>
                 Dashboard
               </NavLink>
+              <Notifications />
               <div className="navbar-user">
                 <span className="user-avatar">{user.name?.[0]?.toUpperCase()}</span>
                 <span className="user-name">{user.name?.split(' ')[0]}</span>

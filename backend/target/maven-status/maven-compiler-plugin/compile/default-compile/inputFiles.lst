@@ -1,6 +1,7 @@
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/repository/DoctorRepository.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/repository/PatientRepository.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/repository/AppointmentRepository.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/controller/NotificationController.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/request/RegisterRequest.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/service/DoctorService.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/response/PatientResponse.java
@@ -11,9 +12,12 @@
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/response/AuthResponse.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/security/JwtUtil.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/model/Patient.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/config/OpenApiConfig.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/exception/ResourceNotFoundException.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/service/AuthService.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/model/Doctor.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/model/NotificationType.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/repository/NotificationRepository.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/model/Role.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/request/UpdatePatientRequest.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/request/AppointmentRequest.java
@@ -38,3 +42,6 @@
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/response/PageResponse.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/MediConnectApplication.java
 /Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/repository/UserRepository.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/model/Notification.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/dto/response/NotificationResponse.java
+/Users/aryamanagarwal/Desktop/vs_code_Aryaman/Projects/mediconnect/backend/src/main/java/com/mediconnect/service/NotificationService.java

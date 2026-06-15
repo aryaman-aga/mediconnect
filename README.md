@@ -2,7 +2,7 @@
 
 A production-ready doctor-patient appointment booking platform built with:
 - **Frontend**: React 18 + Vite + React Router v6 + Axios + Plain CSS
-- **Backend**: Java 17 + Spring Boot 3.2 + Spring Security + Spring Data MongoDB
+- **Backend**: Java 21 + Spring Boot 3.2 + Spring Security + Spring Data MongoDB
 - **Auth**: JWT (jjwt 0.11.5), stateless, role-based
 - **Database**: MongoDB Atlas
 - **Deployment**: Render (backend) + Netlify (frontend)
@@ -12,7 +12,7 @@ A production-ready doctor-patient appointment booking platform built with:
 ## Quick Start
 
 ### Prerequisites
-- Java 17+
+- Java 21+
 - Node.js 20+
 - MongoDB Atlas account (or local MongoDB)
 
@@ -26,6 +26,7 @@ export JWT_SECRET="your-base64-encoded-secret"
 
 mvn spring-boot:run
 # API runs on http://localhost:8080
+# Swagger UI: http://localhost:8080/swagger-ui.html
 ```
 
 ### Frontend
@@ -89,7 +90,15 @@ project/
 | GET | `/api/appointments/doctor` | Doctor | Get own appointments |
 | PATCH | `/api/appointments/{id}/status` | Authenticated | Update appointment status |
 | DELETE | `/api/appointments/{id}` | Patient | Cancel appointment |
+| GET | `/api/notifications` | Authenticated | List notifications |
+| GET | `/api/notifications/unread-count` | Authenticated | Get unread count |
+| PATCH | `/api/notifications/{id}/read` | Authenticated | Mark notification read |
+| PATCH | `/api/notifications/read-all` | Authenticated | Mark all notifications read |
 | GET | `/api/health` | Public | Health check |
+
+Full reference: [API.md](API.md). When the backend is running, use
+[Swagger UI](http://localhost:8080/swagger-ui.html) or retrieve the OpenAPI
+document from `http://localhost:8080/v3/api-docs`.
 
 ## Deployment
 

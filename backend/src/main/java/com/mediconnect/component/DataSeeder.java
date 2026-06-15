@@ -4,6 +4,7 @@ import com.mediconnect.model.*;
 import com.mediconnect.repository.AppointmentRepository;
 import com.mediconnect.repository.DoctorRepository;
 import com.mediconnect.repository.PatientRepository;
+import com.mediconnect.repository.NotificationRepository;
 import com.mediconnect.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,7 @@ public class DataSeeder implements CommandLineRunner {
     @Autowired private DoctorRepository doctorRepository;
     @Autowired private PatientRepository patientRepository;
     @Autowired private AppointmentRepository appointmentRepository;
+    @Autowired private NotificationRepository notificationRepository;
     @Autowired private PasswordEncoder passwordEncoder;
 
     @Override
@@ -31,6 +33,7 @@ public class DataSeeder implements CommandLineRunner {
         if (needsReset) {
             log.info("Detected missing seed data. Resetting database to update to 10 Indian doctors...");
             appointmentRepository.deleteAll();
+            notificationRepository.deleteAll();
             doctorRepository.deleteAll();
             patientRepository.deleteAll();
             userRepository.deleteAll();

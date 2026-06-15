@@ -12,6 +12,7 @@ import com.mediconnect.repository.DoctorRepository;
 import com.mediconnect.repository.PatientRepository;
 import com.mediconnect.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +27,7 @@ public class AppointmentService {
     @Autowired private DoctorRepository doctorRepository;
     @Autowired private PatientRepository patientRepository;
     @Autowired private UserRepository userRepository;
+    @Autowired private NotificationService notificationService;
 
     public AppointmentResponse bookAppointment(AppointmentRequest request) {
         User user = getCurrentUser();
@@ -52,7 +54,21 @@ public class AppointmentService {
                 .status(AppointmentStatus.PENDING)
                 .build();
 
-        return toResponse(appointmentRepository.save(appointment), doctor.getImageUrl());
+        try {
+            Appointment savedAppointment = appointmentRepository.save(appointment);
+            notificationService.create(
+                    doctor.getUserId(),
+                    NotificationType.APPOINTMENT_REQUESTED,
+                    "New appointment request",
+                    patient.getName() + " requested an appointment on "
+                            + savedAppointment.getAppointmentDate() + " at "
+                            + savedAppointment.getAppointmentTime() + ".",
+                    savedAppointment.getId()
+            );
+            return toResponse(savedAppointment, doctor.getImageUrl());
+        } catch (DuplicateKeyException ex) {
+            throw new BadRequestException("This time slot is already booked");
+        }
     }
 
     public PageResponse<AppointmentResponse> getPatientAppointments(int page, int size) {
@@ -93,11 +109,23 @@ public class AppointmentService {
                 throw new BadRequestException("Patients can only cancel appointments");
         }
 
+        AppointmentStatus previousStatus = appointment.getStatus();
         appointment.setStatus(request.getStatus());
         if (request.getNotes() != null) appointment.setNotes(request.getNotes());
 
         String img = doctorRepository.findById(appointment.getDoctorId()).map(Doctor::getImageUrl).orElse(null);
-        return toResponse(appointmentRepository.save(appointment), img);
+        try {
+            Appointment savedAppointment = appointmentRepository.save(appointment);
+            if (previousStatus != savedAppointment.getStatus() && user.getRole() == Role.DOCTOR) {
+                notifyPatientOfStatusChange(savedAppointment);
+            } else if (previousStatus != savedAppointment.getStatus()
+                    && request.getStatus() == AppointmentStatus.CANCELLED) {
+                notifyDoctorOfCancellation(savedAppointment);
+            }
+            return toResponse(savedAppointment, img);
+        } catch (DuplicateKeyException ex) {
+            throw new BadRequestException("This time slot is already booked");
+        }
     }
 
     public void cancelAppointment(String appointmentId) {
@@ -108,13 +136,54 @@ public class AppointmentService {
         if (!appointment.getPatientId().equals(patient.getId()))
             throw new AccessDeniedException("You cannot cancel this appointment");
         appointment.setStatus(AppointmentStatus.CANCELLED);
-        appointmentRepository.save(appointment);
+        notifyDoctorOfCancellation(appointmentRepository.save(appointment));
     }
 
     private User getCurrentUser() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    private void notifyPatientOfStatusChange(Appointment appointment) {
+        Patient patient = patientRepository.findById(appointment.getPatientId())
+                .orElseThrow(() -> new ResourceNotFoundException("Patient profile not found"));
+
+        NotificationType type;
+        String title;
+        String message;
+        if (appointment.getStatus() == AppointmentStatus.CONFIRMED) {
+            type = NotificationType.APPOINTMENT_CONFIRMED;
+            title = "Appointment confirmed";
+            message = appointment.getDoctorName() + " confirmed your appointment on "
+                    + appointment.getAppointmentDate() + " at " + appointment.getAppointmentTime() + ".";
+        } else if (appointment.getStatus() == AppointmentStatus.COMPLETED) {
+            type = NotificationType.APPOINTMENT_COMPLETED;
+            title = "Appointment completed";
+            message = "Your appointment with " + appointment.getDoctorName() + " was marked completed.";
+        } else if (appointment.getStatus() == AppointmentStatus.CANCELLED) {
+            type = NotificationType.APPOINTMENT_CANCELLED;
+            title = "Appointment declined";
+            message = appointment.getDoctorName() + " declined your appointment on "
+                    + appointment.getAppointmentDate() + " at " + appointment.getAppointmentTime() + ".";
+        } else {
+            return;
+        }
+
+        notificationService.create(patient.getUserId(), type, title, message, appointment.getId());
+    }
+
+    private void notifyDoctorOfCancellation(Appointment appointment) {
+        Doctor doctor = doctorRepository.findById(appointment.getDoctorId())
+                .orElseThrow(() -> new ResourceNotFoundException("Doctor profile not found"));
+        notificationService.create(
+                doctor.getUserId(),
+                NotificationType.APPOINTMENT_CANCELLED,
+                "Appointment cancelled",
+                appointment.getPatientName() + " cancelled the appointment on "
+                        + appointment.getAppointmentDate() + " at " + appointment.getAppointmentTime() + ".",
+                appointment.getId()
+        );
     }
 
     private AppointmentResponse toResponse(Appointment a, String doctorImageUrl) {

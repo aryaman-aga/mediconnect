@@ -83,4 +83,13 @@ class DoctorControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("UP"));
     }
+
+    @Test
+    void openapi_document_is_public_and_contains_security_scheme() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("MediConnect API"))
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth").exists())
+                .andExpect(jsonPath("$.paths['/api/appointments']").exists());
+    }
 }

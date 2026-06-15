@@ -1,36 +1,47 @@
 package com.mediconnect.dto.request;
 
 import com.mediconnect.model.Role;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
+    @Schema(example = "Aarav Sharma")
     @NotBlank(message = "Name is required")
     private String name;
 
+    @Schema(example = "aarav@example.com")
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid email format")
     private String email;
 
+    @Schema(example = "password123", format = "password", minLength = 6)
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 
+    @Schema(example = "PATIENT", allowableValues = {"PATIENT", "DOCTOR"})
     @NotNull(message = "Role is required")
     private Role role;
 
+    @Schema(example = "Cardiology", description = "Doctor registration only")
     private String specialty;
+    @Schema(example = "Apollo Hospital", description = "Doctor registration only")
     private String hospital;
+    @Schema(example = "+91 98765 43210")
     private String phone;
     private String bio;
     private Integer experience;
     private String consultationFee;
     private String education;
+    @Schema(example = "1995-08-15", description = "Patient registration only")
     private String dateOfBirth;
+    @Schema(example = "O+", description = "Patient registration only")
     private String bloodGroup;
     private String address;
+    @Schema(example = "Male", description = "Patient registration only")
     private String gender;
 
     public String getName() { return name; }
