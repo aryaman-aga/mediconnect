@@ -236,7 +236,7 @@ class AppointmentControllerTest {
     @Test
     void get_patient_appointments_requires_auth() throws Exception {
         mockMvc.perform(get("/api/appointments/patient"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

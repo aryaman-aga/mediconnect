@@ -65,7 +65,7 @@ class DoctorControllerTest {
     @Test
     void get_doctor_me_requires_auth() throws Exception {
         mockMvc.perform(get("/api/doctors/me"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
